@@ -39,13 +39,13 @@
   -->
 
 <resources>
-    <string name="formvalidacion_numerica">Están permitidos solo números</string>
-    <string name="formvalidacion_entero_no_positivo">El campo debe ser entero positivo</string>
-    <string name="formvalidacion_vacio">No puede estar vacío</string>
-    <string name="formvalidacion_rango_longitud">La longitud debe estar entre %1$s y %2$s</string>
-    <string name="formvalidacion_longitud_minima">Longitud minima %1$s</string>
-    <string name="formvalidacion_longitud_maxima">Longitud máxima %1$s</string>
-    <string name="formvalidacion_not_in_range">El valor debe estar entre %1$d y %2$d</string>
-    <string name="formvalidacion_no_email">Este valor no es un correo electrónico valido</string>
-    <string name="formvalidacion_not_alfanumerico">Este valor no es alfanumérico</string>
+    <string name="formvalidations_numeric">Están permitidos solo números</string>
+    <string name="formvalidations_not_positive_integer">El campo debe ser entero positivo</string>
+    <string name="formvalidations_empty">No puede estar vacío</string>
+    <string name="formvalidations_length_range">La longitud debe estar entre %1$s y %2$s</string>
+    <string name="formvalidations_length_min">Longitud minima %1$s</string>
+    <string name="formvalidations_length_max">Longitud máxima %1$s</string>
+    <string name="formvalidations_not_in_range">El valor debe estar entre %1$d y %2$d</string>
+    <string name="formvalidations_not_email">Este valor no es un correo electrónico valido</string>
+    <string name="formvalidations_not_alphanumeric">Este valor no es alfanumérico</string>
 </resources>
