@@ -8,7 +8,7 @@ Available validations
 * AlphaNumeric - checks if a fields value only contains alpha-numeric characters
 * InRange - checks if a fields value is an integer and in a given range (```min < value < max```)
 * IsEmail - checks if a fields value is a valid email
-* IsNumber - checks if a felds value is a number
+* IsNumber - checks if a field's value is a number
 * IsPositiveInteger - checks if fields value is an integer and greater than zero (```value > 0```)
 * Length - checks if a fields value is a given length (min, max or both)
 * NotEmpty - checks if field is not blank
