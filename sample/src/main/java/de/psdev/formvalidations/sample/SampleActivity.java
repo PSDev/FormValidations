@@ -39,49 +39,49 @@
 
 package de.psdev.formvalidations.sample;
 
-import android.app.Activity;
 import android.content.Intent;
+import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
+import android.view.View;
 import android.view.inputmethod.EditorInfo;
-import android.widget.Button;
-import android.widget.EditText;
 import android.widget.Toast;
-import butterknife.BindView;
-import butterknife.ButterKnife;
+import androidx.activity.EdgeToEdge;
+import androidx.activity.SystemBarStyle;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import de.psdev.formvalidations.EditTextErrorHandler;
 import de.psdev.formvalidations.Field;
 import de.psdev.formvalidations.Form;
 import de.psdev.formvalidations.FormUtils;
+import de.psdev.formvalidations.sample.databinding.ActivitySampleBinding;
 import de.psdev.formvalidations.validations.InRange;
 import de.psdev.formvalidations.validations.IsEmail;
 import de.psdev.formvalidations.validations.NotEmpty;
 
-public class SampleActivity extends Activity {
+public class SampleActivity extends AppCompatActivity {
 
     private static final String GITHUB_PAGE = "https://github.com/PSDev/FormValidations";
 
-    // View injections
-    @BindView(R.id.name)
-    EditText mName;
-    @BindView(R.id.email)
-    EditText mEmail;
-    @BindView(R.id.age)
-    EditText mAge;
-    @BindView(R.id.submit)
-    Button mSubmit;
+    private ActivitySampleBinding mBinding;
 
     // Form used for validation
     private Form mForm;
 
     @Override
     protected void onCreate(final Bundle savedInstanceState) {
+        // The theme is always light, so don't follow the system's dark mode
+        final SystemBarStyle barStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT);
+        EdgeToEdge.enable(this, barStyle, barStyle);
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_sample);
+        mBinding = ActivitySampleBinding.inflate(getLayoutInflater());
+        setContentView(mBinding.getRoot());
 
-        initFields();
+        initWindowInsets();
         initValidationForm();
         initCallbacks();
     }
@@ -94,29 +94,37 @@ public class SampleActivity extends Activity {
 
     @Override
     public boolean onOptionsItemSelected(final MenuItem item) {
-        switch (item.getItemId()) {
-            case R.id.action_github:
-                openGitHub();
-                return true;
-            default:
-                return super.onOptionsItemSelected(item);
+        if (item.getItemId() == R.id.action_github) {
+            openGitHub();
+            return true;
         }
+        return super.onOptionsItemSelected(item);
     }
 
-    private void initFields() {
-        ButterKnife.bind(this);
+    private void initWindowInsets() {
+        final View root = mBinding.getRoot();
+        final int left = root.getPaddingLeft();
+        final int top = root.getPaddingTop();
+        final int right = root.getPaddingRight();
+        final int bottom = root.getPaddingBottom();
+        ViewCompat.setOnApplyWindowInsetsListener(root, (view, windowInsets) -> {
+            final Insets insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars()
+                | WindowInsetsCompat.Type.displayCutout() | WindowInsetsCompat.Type.ime());
+            view.setPadding(left + insets.left, top + insets.top, right + insets.right, bottom + insets.bottom);
+            return WindowInsetsCompat.CONSUMED;
+        });
     }
 
     private void initValidationForm() {
         mForm = Form.create();
-        mForm.addField(Field.using(mName).validate(NotEmpty.build()));
-        mForm.addField(Field.using(mEmail).validate(NotEmpty.build()).validate(IsEmail.build()));
-        mForm.addField(Field.using(mAge).validate(InRange.build(0, 120)));
+        mForm.addField(Field.using(mBinding.name).validate(NotEmpty.build()));
+        mForm.addField(Field.using(mBinding.email).validate(NotEmpty.build()).validate(IsEmail.build()));
+        mForm.addField(Field.using(mBinding.age).validate(InRange.build(0, 120)));
         mForm.errorHandler(new EditTextErrorHandler());
     }
 
     private void initCallbacks() {
-        mAge.setOnEditorActionListener((view, actionId, event) -> {
+        mBinding.age.setOnEditorActionListener((view, actionId, event) -> {
             if (actionId == EditorInfo.IME_ACTION_DONE) {
                 submit();
                 return true;
@@ -124,11 +132,11 @@ public class SampleActivity extends Activity {
             return false;
         });
 
-        mSubmit.setOnClickListener(view -> submit());
+        mBinding.submit.setOnClickListener(view -> submit());
     }
 
     private void submit() {
-        FormUtils.hideKeyboard(this, mAge);
+        FormUtils.hideKeyboard(this, mBinding.age);
         if (mForm.isValid()) {
             Toast.makeText(this, R.string.sample_activity_form_is_valid, Toast.LENGTH_LONG).show();
         }

@@ -1,4 +1,4 @@
-FormValidations [![Build Status](https://ci.psdev.de/job/PSDevFormValidations/badge/icon)](https://ci.psdev.de/job/PSDevFormValidations/) [![Coverage](https://sonar.psdev.de/api/project_badges/measure?project=de.psdev.formvalidations&metric=coverage)](https://sonar.psdev.de/dashboard?id=de.psdev.formvalidations) [![Lines of Code](https://sonar.psdev.de/api/project_badges/measure?project=de.psdev.formvalidations&metric=ncloc)](https://sonar.psdev.de/dashboard?id=de.psdev.formvalidations) [![Maven Central](https://maven-badges.herokuapp.com/maven-central/de.psdev.formvalidations/formvalidations/badge.svg)](https://maven-badges.herokuapp.com/maven-central/de.psdev.formvalidations/formvalidations)
+FormValidations [![Build](https://github.com/PSDev/FormValidations/actions/workflows/build.yml/badge.svg)](https://github.com/PSDev/FormValidations/actions/workflows/build.yml) [![Maven Central](https://img.shields.io/maven-central/v/de.psdev.formvalidations/formvalidations)](https://central.sonatype.com/artifact/de.psdev.formvalidations/formvalidations)
 ===============
 
 FormValidations is an open source library to validate forms in Android apps.
@@ -66,7 +66,7 @@ implementation 'de.psdev.formvalidations:formvalidations:1.2.0'
 Sample
 ------
 
-You can get the latest sample from [Jenkins][2]
+The sample APK is attached as an artifact to each run of the [build workflow][2] (downloading it requires a GitHub login). To build it yourself, run `./gradlew :sample:assembleDebug`.
 
 Credits
 -------
@@ -121,6 +121,6 @@ License
     CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 [1]: https://github.com/PSDev/FormValidations/releases
-[2]: https://ci.psdev.de/job/PSDevFormValidations/lastSuccessfulBuild/artifact/sample/build/outputs/apk/debug/
+[2]: https://github.com/PSDev/FormValidations/actions/workflows/build.yml
 [3]: https://github.com/zasadnyy/z-validations
 [4]: http://about.me/vitaliy.zasadnyy
