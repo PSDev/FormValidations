@@ -39,7 +39,7 @@
 
 package de.psdev.formvalidations;
 
-import android.support.annotation.NonNull;
+import androidx.annotation.NonNull;
 import android.widget.EditText;
 
 public class FieldValidationException extends Exception {

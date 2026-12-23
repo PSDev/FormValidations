@@ -26,7 +26,7 @@ import org.junit.Test;
 import org.robolectric.Robolectric;
 
 import android.app.Activity;
-import android.support.annotation.NonNull;
+import androidx.annotation.NonNull;
 import android.widget.EditText;
 import de.psdev.formvalidations.validations.IsEmail;
 import de.psdev.formvalidations.validations.NotEmpty;
