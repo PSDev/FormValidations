@@ -68,6 +68,14 @@ Sample
 
 The sample APK is attached as an artifact to each run of the [build workflow][2] (downloading it requires a GitHub login). To build it yourself, run `./gradlew :sample:assembleDebug`.
 
+Building
+--------
+
+`./gradlew build` needs JDK 21 and an Android SDK.
+
+To release, set `VERSION_NAME` in `gradle.properties` and run `./gradlew publishToMavenCentral`. This needs a GPG key and
+a [Central Portal](https://central.sonatype.com) token in `mavenCentralUsername` and `mavenCentralPassword`.
+
 Credits
 -------
 

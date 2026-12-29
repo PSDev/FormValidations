@@ -59,7 +59,8 @@ dependencies {
 
 mavenPublishing {
     publishToMavenCentral()
-    signAllPublications()
+
+    coordinates(null, 'formvalidations', null)
 
     pom {
         name = 'FormValidations'

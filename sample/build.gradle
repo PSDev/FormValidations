@@ -2,6 +2,8 @@ plugins {
     id 'com.android.application'
 }
 
+version = VERSION_NAME
+
 apply from: rootProject.file('gradle/versioning.gradle')
 
 android {
