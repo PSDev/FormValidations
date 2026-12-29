@@ -1,42 +1,38 @@
-apply plugin: 'com.android.application'
+plugins {
+    id 'com.android.application'
+}
+
+apply from: rootProject.file('gradle/versioning.gradle')
 
 android {
-    compileSdkVersion 28
-    buildToolsVersion "28.0.3"
+    namespace = 'de.psdev.formvalidations.sample'
+    compileSdk = 37
+    enableKotlin = false
 
     defaultConfig {
-        applicationId 'de.psdev.formvalidations.sample'
-        minSdkVersion 14
-        targetSdkVersion 28
+        applicationId = 'de.psdev.formvalidations.sample'
+        minSdk = 24
+        targetSdk = 37
 
-        versionName project.version
-        versionCode buildVersionCode()
-
-        buildConfigField 'String', 'GIT_SHA', "\"${gitScmVersion()}\""
+        versionName = project.version
+        versionCode = buildVersionCode()
     }
 
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_1_8
-        targetCompatibility JavaVersion.VERSION_1_8
+        sourceCompatibility = JavaVersion.VERSION_11
+        targetCompatibility = JavaVersion.VERSION_11
     }
 
-    lintOptions {
-        lintConfig rootProject.file('lint.xml')
+    buildFeatures {
+        viewBinding = true
     }
 
-    buildTypes {
-        release {
-            minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.txt'
-        }
+    lint {
+        lintConfig = rootProject.file('lint.xml')
     }
 }
 
 dependencies {
     implementation project(':formvalidations')
-
-    implementation "com.android.support:appcompat-v7:$appcompatVersion"
-
-    implementation "com.jakewharton:butterknife:$butterknife"
-    annotationProcessor "com.jakewharton:butterknife-compiler:$butterknife"
+    implementation 'androidx.appcompat:appcompat:1.8.0'
 }

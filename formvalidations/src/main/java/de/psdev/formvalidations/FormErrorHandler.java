@@ -16,7 +16,7 @@
 
 package de.psdev.formvalidations;
 
-import android.support.annotation.NonNull;
+import androidx.annotation.NonNull;
 
 public interface FormErrorHandler {
     void handleError(@NonNull final FieldValidationException e);

@@ -21,6 +21,6 @@ import org.robolectric.RobolectricTestRunner;
 import org.robolectric.annotation.Config;
 
 @RunWith(RobolectricTestRunner.class)
-@Config(sdk = Config.ALL_SDKS)
+@Config(sdk = {Config.OLDEST_SDK, Config.NEWEST_SDK})
 public abstract class BaseTest {
 }

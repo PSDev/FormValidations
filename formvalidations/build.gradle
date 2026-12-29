@@ -1,65 +1,100 @@
-apply plugin: 'com.android.library'
-apply plugin: "org.sonarqube"
-apply from: rootProject.file('gradle/jacoco.gradle')
-
-project.description = "FormValidations (Library)"
+plugins {
+    id 'com.android.library'
+    id 'jacoco'
+    id 'com.vanniktech.maven.publish'
+}
 
 android {
-    compileSdkVersion 28
-    buildToolsVersion "28.0.3"
+    namespace = 'de.psdev.formvalidations'
+    compileSdk = 37
+    enableKotlin = false
 
     defaultConfig {
-        minSdkVersion 14
-        targetSdkVersion 28
+        minSdk = 24
 
-        versionName project.version
-        versionCode buildVersionCode()
-
-        buildConfigField 'String', 'GIT_SHA', "\"${gitScmVersion()}\""
+        aarMetadata {
+            // Otherwise consumers are forced onto our compileSdk
+            minCompileSdk = 24
+        }
     }
 
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_1_8
-        targetCompatibility JavaVersion.VERSION_1_8
+        sourceCompatibility = JavaVersion.VERSION_11
+        targetCompatibility = JavaVersion.VERSION_11
     }
 
-    lintOptions {
-        lintConfig rootProject.file('lint.xml')
+    lint {
+        lintConfig = rootProject.file('lint.xml')
     }
 
     testOptions {
+        targetSdk = 37
         unitTests {
             includeAndroidResources = true
         }
     }
 
     buildTypes {
-        release {
-            minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.txt'
+        debug {
+            enableUnitTestCoverage = true
         }
     }
 }
 
-dependencies {
-    // Testing
-    testImplementation 'junit:junit:4.12'
-    testImplementation 'org.robolectric:robolectric:3.8'
-
-    // Support Annotations
-    implementation "com.android.support:support-annotations:$supportAnnotationsVersion"
-}
-
-sonarqube {
-    properties {
-        property "sonar.projectKey", "$project.group"
-        property "sonar.projectName", "FormValidations"
-        property "sonar.exclusions", [].join(',')
-        property "sonar.scm.provider", "git"
-        property "sonar.android.lint.report", "build/reports/lint-results.xml"
-        property "sonar.junit.reportPaths", "build/test-results/testDebugUnitTest"
-        property "sonar.jacoco.reportPaths", "build/jacoco/testDebugUnitTest.exec"
+tasks.withType(Test).configureEach {
+    // Robolectric loads the classes under test without a code source location
+    jacoco {
+        includeNoLocationClasses = true
+        excludes = ['jdk.internal.*']
     }
 }
 
-apply from: rootProject.file('gradle/publishMavenLocal.gradle')
+dependencies {
+    // Part of the public API
+    api 'androidx.annotation:annotation:1.11.0'
+
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.18.1'
+}
+
+mavenPublishing {
+    publishToMavenCentral()
+    signAllPublications()
+
+    pom {
+        name = 'FormValidations'
+        description = 'FormValidations is an open source library to validate forms in Android apps.'
+        url = 'https://github.com/PSDev/FormValidations'
+        inceptionYear = '2013'
+        organization {
+            name = 'PSDev'
+            url = 'https://psdev.de'
+        }
+        licenses {
+            license {
+                name = 'Apache License Version 2.0'
+                url = 'https://www.apache.org/licenses/LICENSE-2.0.txt'
+                distribution = 'repo'
+            }
+        }
+        developers {
+            developer {
+                name = 'Philip Schiffer'
+                email = 'philip.schiffer@gmail.com'
+            }
+        }
+        scm {
+            url = 'https://github.com/PSDev/FormValidations'
+            connection = 'scm:git:https://github.com/PSDev/FormValidations.git'
+            developerConnection = 'scm:git:git@github.com:PSDev/FormValidations.git'
+        }
+        issueManagement {
+            system = 'GitHub Issues'
+            url = 'https://github.com/PSDev/FormValidations/issues'
+        }
+        ciManagement {
+            system = 'GitHub Actions'
+            url = 'https://github.com/PSDev/FormValidations/actions'
+        }
+    }
+}

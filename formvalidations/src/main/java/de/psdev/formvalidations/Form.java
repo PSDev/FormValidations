@@ -42,7 +42,7 @@ package de.psdev.formvalidations;
 import java.util.ArrayList;
 import java.util.List;
 
-import android.support.annotation.Nullable;
+import androidx.annotation.Nullable;
 import android.widget.EditText;
 
 public class Form {

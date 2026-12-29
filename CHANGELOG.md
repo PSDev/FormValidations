@@ -1,8 +1,13 @@
 Change Log
 ==========
 
-Version 1.2.1 *(IN DEVELOPMENT)*
+Version 1.3.0 *(IN DEVELOPMENT)*
 --------------------------------
+
+* **CHANGED**: minSdkVersion is now 24
+* **CHANGED**: Migrated from the Android Support Library to AndroidX
+* **CHANGED**: Compile with Java 11
+* **REMOVED**: The generated `BuildConfig` class is no longer part of the library
 
 Version 1.2.0 *(2018-10-07)*
 ----------------------------
