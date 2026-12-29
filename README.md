@@ -54,19 +54,27 @@ Download [the latest Release][1] or grab via Maven:
 <dependency>
   <groupId>de.psdev.formvalidations</groupId>
   <artifactId>formvalidations</artifactId>
-  <version>1.2.0</version>
+  <version>1.3.0</version>
   <type>aar</type>
 </dependency>
 ```
 or Gradle:
 ```groovy
-implementation 'de.psdev.formvalidations:formvalidations:1.2.0'
+implementation 'de.psdev.formvalidations:formvalidations:1.3.0'
 ```
 
 Sample
 ------
 
 The sample APK is attached as an artifact to each run of the [build workflow][2] (downloading it requires a GitHub login). To build it yourself, run `./gradlew :sample:assembleDebug`.
+
+Building
+--------
+
+`./gradlew build` needs JDK 21 and an Android SDK.
+
+To release, set `VERSION_NAME` in `gradle.properties` and run `./gradlew publishToMavenCentral`. This needs a GPG key and
+a [Central Portal](https://central.sonatype.com) token in `mavenCentralUsername` and `mavenCentralPassword`.
 
 Credits
 -------

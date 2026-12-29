@@ -1,8 +1,8 @@
 Change Log
 ==========
 
-Version 1.3.0 *(IN DEVELOPMENT)*
---------------------------------
+Version 1.3.0 *(2026-12-29)*
+----------------------------
 
 * **CHANGED**: minSdkVersion is now 24
 * **CHANGED**: Migrated from the Android Support Library to AndroidX
