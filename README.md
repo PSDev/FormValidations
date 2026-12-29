@@ -54,13 +54,13 @@ Download [the latest Release][1] or grab via Maven:
 <dependency>
   <groupId>de.psdev.formvalidations</groupId>
   <artifactId>formvalidations</artifactId>
-  <version>1.2.0</version>
+  <version>1.3.0</version>
   <type>aar</type>
 </dependency>
 ```
 or Gradle:
 ```groovy
-implementation 'de.psdev.formvalidations:formvalidations:1.2.0'
+implementation 'de.psdev.formvalidations:formvalidations:1.3.0'
 ```
 
 Sample
